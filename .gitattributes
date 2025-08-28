@@ -1,0 +1,2 @@
+*.png filter=lfs diff=lfs merge=lfs -text
+impet_lightning_results filter=lfs diff=lfs merge=lfs -text

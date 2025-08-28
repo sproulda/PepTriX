@@ -1,0 +1,6 @@
+Counterfactual Analysis for Peptide: Seq_70
+========================================
+Original Sequence: MVKSKIGSWILVLFVAMWSDVGLCKKRPKP
+Original Prediction Probability: 0.1948 (Inactive)
+
+No single-point mutation was found to flip the prediction to active.

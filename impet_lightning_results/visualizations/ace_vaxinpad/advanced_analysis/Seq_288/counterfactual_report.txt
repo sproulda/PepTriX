@@ -1,0 +1,6 @@
+Counterfactual Analysis for Peptide: Seq_288
+========================================
+Original Sequence: VRLIVAVRIWRR
+Original Prediction Probability: 0.0075 (Inactive)
+
+No single-point mutation was found to flip the prediction to active.
