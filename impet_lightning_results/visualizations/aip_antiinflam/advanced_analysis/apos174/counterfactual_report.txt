@@ -1,6 +1,6 @@
 Counterfactual Analysis for Peptide: apos174
 ========================================
 Original Sequence: ERANLRPCEQHLMQKIQRDE
-Original Prediction Probability: 0.2320 (Inactive)
+Original Prediction Probability: 0.2567 (Inactive)
 
 No single-point mutation was found to flip the prediction to active.

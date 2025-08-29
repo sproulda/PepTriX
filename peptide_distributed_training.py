@@ -165,20 +165,65 @@ def contrastive_loss(seq_reps, struct_reps, temperature=0.07):
     logits = (seq_reps @ struct_reps.T) / temperature; labels = torch.arange(len(seq_reps), device=seq_reps.device)
     return (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)) / 2
 def visualize_interpretation_summary(model_output: Dict, sequence: str, peptide_id: str, output_dir: Path):
+    """
+    Generates an enhanced visualization with heatmap ticks centered in each grid cell.
+    """
     output_dir.mkdir(exist_ok=True, parents=True)
-    attention_weights = model_output["seq_to_struct_attention"][-1]; avg_attention = attention_weights.squeeze(0).numpy()
-    seq_len = len(sequence); avg_attention = avg_attention[1:seq_len+1, :seq_len]
-    struct_importance = avg_attention.sum(axis=0); seq_importance = avg_attention.sum(axis=1)
-    fig = plt.figure(figsize=(15, 15)); gs = fig.add_gridspec(2, 2, width_ratios=(10, 1), height_ratios=(1, 10), left=0.1, right=0.9, bottom=0.1, top=0.9, wspace=0.05, hspace=0.05)
-    ax_heatmap = fig.add_subplot(gs[1, 0]); ax_bar_top = fig.add_subplot(gs[0, 0], sharex=ax_heatmap); ax_bar_right = fig.add_subplot(gs[1, 1], sharey=ax_heatmap)
-    sns.heatmap(avg_attention, ax=ax_heatmap, cmap="viridis", cbar=False); ax_heatmap.set_xlabel("Structural Residue Index", fontweight='bold'); ax_heatmap.set_ylabel("Sequence Residue Index", fontweight='bold')
-    tick_frequency = 1 if seq_len <= 50 else 5
-    ax_heatmap.set_xticks(np.arange(0, seq_len, tick_frequency)); ax_heatmap.set_xticklabels([sequence[i] for i in range(0, seq_len, tick_frequency)])
-    ax_heatmap.set_yticks(np.arange(0, seq_len, tick_frequency)); ax_heatmap.set_yticklabels([sequence[i] for i in range(0, seq_len, tick_frequency)])
-    ax_bar_top.bar(np.arange(seq_len), struct_importance, color='steelblue'); ax_bar_top.set_ylabel("Importance"); ax_bar_top.spines['right'].set_visible(False); ax_bar_top.spines['top'].set_visible(False); plt.setp(ax_bar_top.get_xticklabels(), visible=False)
-    ax_bar_right.barh(np.arange(seq_len), seq_importance, color='darkorange'); ax_bar_right.set_xlabel("Importance"); ax_bar_right.spines['right'].set_visible(False); ax_bar_right.spines['top'].set_visible(False); plt.setp(ax_bar_right.get_yticklabels(), visible=False)
+    
+    attention_weights = model_output["seq_to_struct_attention"][-1]
+    avg_attention = attention_weights.squeeze(0).numpy()
+    
+    seq_len = len(sequence)
+    # Slice the attention matrix to match the sequence length, removing CLS token data
+    avg_attention = avg_attention[1:seq_len+1, :seq_len]
+
+    # Calculate importance scores by summing attention
+    struct_importance = avg_attention.sum(axis=0)
+    seq_importance = avg_attention.sum(axis=1)
+
+    # --- Visualization Setup ---
+    fig = plt.figure(figsize=(15, 15))
+    gs = fig.add_gridspec(2, 2, width_ratios=(10, 1.5), height_ratios=(1.5, 10),
+                          left=0.1, right=0.9, bottom=0.1, top=0.9,
+                          wspace=0.05, hspace=0.05)
+    
+    ax_heatmap = fig.add_subplot(gs[1, 0])
+    ax_bar_top = fig.add_subplot(gs[0, 0], sharex=ax_heatmap)
+    ax_bar_right = fig.add_subplot(gs[1, 1], sharey=ax_heatmap)
+
+    # --- Plot Heatmap with Centered Ticks ---
+    sns.heatmap(avg_attention, ax=ax_heatmap, cmap="viridis", cbar=False)
+    ax_heatmap.set_xlabel("Structural Residue Index", fontweight='bold')
+    ax_heatmap.set_ylabel("Sequence Residue Index", fontweight='bold')
+    
+    # Set ticks to the center of each cell (e.g., 0.5, 1.5, 2.5...)
+    ax_heatmap.set_xticks(np.arange(seq_len) + 0.5)
+    ax_heatmap.set_xticklabels(list(sequence)) # Label every tick with the amino acid
+    
+    ax_heatmap.set_yticks(np.arange(seq_len) + 0.5)
+    ax_heatmap.set_yticklabels(list(sequence), rotation=0) # Keep y-axis labels horizontal
+    
+    # Make cells square for better visualization
+    ax_heatmap.set_aspect('equal')
+
+    # --- Plot Bar Charts ---
+    ax_bar_top.bar(np.arange(seq_len), struct_importance, color='steelblue', align='center')
+    ax_bar_top.set_ylabel("Importance")
+    ax_bar_top.spines['right'].set_visible(False)
+    ax_bar_top.spines['top'].set_visible(False)
+    plt.setp(ax_bar_top.get_xticklabels(), visible=False)
+
+    ax_bar_right.barh(np.arange(seq_len), seq_importance, color='darkorange', align='center')
+    ax_bar_right.set_xlabel("Importance")
+    ax_bar_right.spines['right'].set_visible(False)
+    ax_bar_right.spines['top'].set_visible(False)
+    plt.setp(ax_bar_right.get_yticklabels(), visible=False)
+
     fig.suptitle(f"Attention Analysis for {peptide_id}", fontsize=16, fontweight='bold')
-    save_path = output_dir / "interpretation_summary.png"; plt.savefig(save_path, dpi=300); plt.close()
+    
+    save_path = output_dir / "interpretation_summary.png"
+    plt.savefig(save_path, dpi=300)
+    plt.close()
     print(f"     -> Saved enhanced interpretation summary to {save_path}")
 def run_advanced_interpretability_suite(model, tokenizer, test_peptides, label_map, output_dir):
     print("\n   🔬 Running Advanced Interpretability Suite..."); positive_candidate, negative_candidate = None, None; target_class_name = list(label_map.keys())[0]; target_class_idx = label_map[target_class_name]
@@ -300,7 +345,7 @@ if __name__ == '__main__':
             visualize_interpretation_summary(single_output, sequence, peptide_id, OUTPUT_DIR / "visualizations" / sub_dataset_name / peptide_id)
         
         run_advanced_interpretability_suite(best_model_cpu, tokenizer, datamodule.test_peptides, datamodule.label_map, OUTPUT_DIR / "visualizations" / sub_dataset_name)
-        generate_mutational_heatmap(best_model_cpu, tokenizer, datamodule.test_peptides, datamodule.label_map, OUTPUT_DIR / "visualizations" / sub_dataset_name)
+        # generate_mutational_heatmap(best_model_cpu, tokenizer, datamodule.test_peptides, datamodule.label_map, OUTPUT_DIR / "visualizations" / sub_dataset_name)
 
 
     if all_reports_df:

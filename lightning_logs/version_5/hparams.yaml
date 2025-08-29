@@ -1,0 +1,23 @@
+label_graph_edge_index: !!python/object/apply:torch._utils._rebuild_tensor_v2
+- !!python/object/apply:torch.storage._load_from_bytes
+  - !!binary |
+    gAKKCmz8nEb5IGqoUBkugAJN6QMugAJ9cQAoWBAAAABwcm90b2NvbF92ZXJzaW9ucQFN6QNYDQAA
+    AGxpdHRsZV9lbmRpYW5xAohYCgAAAHR5cGVfc2l6ZXNxA31xBChYBQAAAHNob3J0cQVLAlgDAAAA
+    aW50cQZLBFgEAAAAbG9uZ3EHSwR1dS6AAihYBwAAAHN0b3JhZ2VxAGN0b3JjaApMb25nU3RvcmFn
+    ZQpxAVgKAAAANTQ0NDM2NzY0OHECWAMAAABjcHVxA0sATnRxBFEugAJdcQBYCgAAADU0NDQzNjc2
+    NDhxAWEuAAAAAAAAAAA=
+- 0
+- !!python/tuple
+  - 2
+  - 0
+- !!python/tuple
+  - 1
+  - 1
+- false
+- !!python/object/apply:collections.OrderedDict
+  - []
+label_map:
+  '0': 0
+  '1': 1
+learning_rate: 1.0e-05
+num_labels: 2
