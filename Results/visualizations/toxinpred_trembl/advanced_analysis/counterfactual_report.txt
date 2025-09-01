@@ -1,0 +1,9 @@
+Counterfactual Analysis for Peptide: 
+========================================
+Original Sequence: YCQFKMWTCDSERKCCEDMVCRLWCKLNL
+Original Prediction Probability: 0.0027 (Inactive)
+
+Best single mutation to flip prediction to ACTIVE:
+Mutation: C16S
+New Sequence: YCQFKMWTCDSERKCSEDMVCRLWCKLNL
+New Prediction Probability: 0.9068 (Active)

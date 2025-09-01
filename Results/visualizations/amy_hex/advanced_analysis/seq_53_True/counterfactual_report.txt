@@ -1,0 +1,9 @@
+Counterfactual Analysis for Peptide: seq_53_True
+========================================
+Original Sequence: FTVIIE
+Original Prediction Probability: 0.0554 (Inactive)
+
+Best single mutation to flip prediction to ACTIVE:
+Mutation: I4R
+New Sequence: FTVRIE
+New Prediction Probability: 0.6210 (Active)

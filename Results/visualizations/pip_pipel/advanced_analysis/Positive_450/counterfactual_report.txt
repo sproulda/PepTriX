@@ -1,0 +1,6 @@
+Counterfactual Analysis for Peptide: Positive_450
+========================================
+Original Sequence: TLIEGLMMAKALSLSLNLP
+Original Prediction Probability: 0.1439 (Inactive)
+
+No single-point mutation was found to flip the prediction to active.

@@ -1,0 +1,6 @@
+Counterfactual Analysis for Peptide: Seq_863
+========================================
+Original Sequence: SAVGVCIRNCAQCKKMFGPYFEGQLCGDACLKFKGKMVPDCEDAASIAPFLSKLE
+Original Prediction Probability: 0.0025 (Inactive)
+
+No single-point mutation was found to flip the prediction to active.

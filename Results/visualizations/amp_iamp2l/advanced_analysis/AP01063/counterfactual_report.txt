@@ -1,0 +1,9 @@
+Counterfactual Analysis for Peptide: AP01063
+========================================
+Original Sequence: KVCYRAIPCGESCVWIPCISAAIGCSCKN
+Original Prediction Probability: 0.0516 (Inactive)
+
+Best single mutation to flip prediction to ACTIVE:
+Mutation: G10C
+New Sequence: KVCYRAIPCCESCVWIPCISAAIGCSCKN
+New Prediction Probability: 0.5330 (Active)
