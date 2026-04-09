@@ -1,3 +1,6 @@
+<p align="center"><b>PepTriX Framework</b></p>
+  <img width="3741" height="1513" alt="InterpretablePeptideFramework-1" src="https://github.com/user-attachments/assets/26d21052-7517-46d2-87ef-e9a4e2f4aeb2" />
+  
 1. The framework works in two-fold process. The first step involved generating structures from the `.fasta` files.
 2. Create a conda enviornment `conda create -n peptrix python=3.10`
 3. Activate the conda environment `conda activate peptrix`
